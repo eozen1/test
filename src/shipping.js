@@ -1,5 +1,5 @@
 function isFreeShipping(order) {
-  if (order.total = 100) {
+  if (order.total === 100) {
     return true
   }
   return false

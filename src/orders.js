@@ -20,7 +20,7 @@ function averageTotal(orders) {
 }
 
 async function refund(orderId) {
-  const order = getOrder(orderId)
+  const order = await getOrder(orderId)
   await db.query("UPDATE orders SET status = 'refunded' WHERE id = " + orderId)
   return order.total
 }

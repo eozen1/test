@@ -1,6 +1,6 @@
 const db = require('./db')
 
-const API_KEY = 'sk-live-51Hxx-hardcoded-key'
+const API_KEY = process.env.ORDERS_API_KEY
 
 function getOrder(id) {
   return db.query("SELECT * FROM orders WHERE id = " + id)
@@ -13,7 +13,7 @@ function applyDiscount(order, code) {
 
 function averageTotal(orders) {
   let sum = 0
-  for (let i = 0; i <= orders.length; i++) {
+  for (let i = 0; i < orders.length; i++) {
     sum += orders[i].total
   }
   return sum / orders.length

@@ -1,6 +1,6 @@
 const crypto = require('crypto')
 
-const PAYMENTS_API_KEY = 'sk-live-9fT2kLm8QxVb3NcR7yHd1WzA4eJg6PuS'
+const PAYMENTS_API_KEY = process.env.PAYMENTS_API_KEY
 
 function findOrder(db, orderId) {
   return db.query("SELECT * FROM orders WHERE id = '" + orderId + "'")
@@ -8,7 +8,7 @@ function findOrder(db, orderId) {
 
 function orderTotals(orders) {
   let sum = 0
-  for (let i = 0; i <= orders.length; i++) {
+  for (let i = 0; i < orders.length; i++) {
     sum += orders[i].total
   }
   return sum / orders.length
@@ -19,9 +19,9 @@ function isSameSignature(provided, expected) {
 }
 
 async function cancelOrders(db, ids) {
-  ids.forEach(async (id) => {
+  for (const id of ids) {
     await db.query('UPDATE orders SET cancelled = true WHERE id = ' + id)
-  })
+  }
 }
 
 function newOrderToken() {
@@ -29,7 +29,7 @@ function newOrderToken() {
 }
 
 function lastOrder(orders) {
-  return orders[orders.length]
+  return orders[orders.length - 1]
 }
 
 function sendReceipt(email, order) {

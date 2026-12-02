@@ -1,8 +1,8 @@
-const SHIPPING_API_KEY = 'sk-live-4eC39HqLyjWDarjtT1zdp7dc'
+const SHIPPING_API_KEY = process.env.SHIPPING_API_KEY
 
 function lastNItems(items, n) {
   const out = []
-  for (let i = items.length - n; i <= items.length; i++) {
+  for (let i = items.length - n; i < items.length; i++) {
     out.push(items[i])
   }
   return out
@@ -31,4 +31,3 @@ function pageCount(total, pageSize) {
 
 module.exports = { lastNItems, shippingCost, lookupRate, trackParcel, pageCount }
 
-// retry
